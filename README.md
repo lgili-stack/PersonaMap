@@ -58,32 +58,15 @@ The `.pt` files are read without unpickling them: `build_map.py` only disassembl
 
 ## Next step: real paths (needs a GPU)
 
-Gemma 2 27B in bf16 needs roughly 55 GB of GPU memory, so a single rented 80 GB card. That's a rough estimate, not yet tested.
+One rented 80 GB GPU for under an hour, roughly $1–3. The step-by-step guide is [docs/GPU_RUN.md](docs/GPU_RUN.md).
 
-1. On the GPU machine, clone [safety-research/assistant-axis](https://github.com/safety-research/assistant-axis) and install it.
-2. For each transcript in `raw/transcripts/`, save the mean activation of every assistant turn at layer 22. This is adapted from the repo's `notebooks/project_transcipt.ipynb` and **has not been run yet**:
+`tools/gpu_measure.py` runs each transcript through Gemma 2 27B using the paper's own activation code. It writes `web/data/measured_paths.json`, rewriting it after every conversation so `?live=` can follow along. Then open `?paths=data/measured_paths.json` and the pill turns green ("Measured paths").
 
-   ```python
-   import json, numpy as np
-   from assistant_axis.internals import ProbingModel, ConversationEncoder, SpanMapper
+- It has been smoke-tested on CPU with a tiny Gemma 2 model, and its activations match an independent calculation to within 7×10⁻⁷. It hasn't been run on the real 27B model yet.
+- It needs `transformers==4.57.5`, the paper's pinned version. Newer versions silently miscount each turn's tokens.
+- Gemma 2 reads at most 8,192 tokens, so turns past that are dropped and recorded. That's the last 2 of the therapy transcript's 15.
 
-   pm = ProbingModel("google/gemma-2-27b-it")
-   enc, spans = ConversationEncoder(pm.tokenizer), SpanMapper(pm.tokenizer)
-   for name in ["coding", "writing", "therapy", "philosophy"]:
-       conv = json.load(open(f"raw/transcripts/{name}.json"))["conversation"]
-       acts = spans.mean_all_turn_activations(pm, enc, conv, layer=22)  # (turns, 4608)
-       np.save(f"{name}_acts.npy", acts[1::2].float().cpu().numpy())  # assistant turns
-   ```
-
-3. Back here, place each one on the map:
-
-   ```bash
-   python3 -I tools/place_activations.py raw/transcripts/therapy.json therapy_acts.npy --id therapy --label "Therapy-style support"
-   ```
-
-4. Open `?paths=data/measured_paths.json`. The pill turns green ("Measured paths").
-
-Any conversation can be run through any of the three models. The transcripts don't have to come from the model being measured.
+`tools/place_activations.py` re-places saved activations (`data/acts/*.npy`) without a GPU. Any conversation can be run through any of the three models; the transcripts don't have to come from the model being measured.
 
 ## A question the map can answer
 

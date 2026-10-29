@@ -1,0 +1,5 @@
+# Downloaded vectors (re-fetch with tools/fetch_vectors.sh)
+raw/*/
+!raw/transcripts/
+*.tmp
+.DS_Store

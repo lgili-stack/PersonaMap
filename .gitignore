@@ -4,3 +4,4 @@ raw/*/
 data/acts/smoke/
 *.tmp
 .DS_Store
+__pycache__/

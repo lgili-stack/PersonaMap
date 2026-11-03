@@ -1,0 +1,21 @@
+#!/bin/bash
+# Download Assistant Axis trait vectors for one model into raw/<model>/trait_vectors/.
+# Usage: tools/fetch_traits.sh [gemma-2-27b|qwen-3-32b|llama-3.3-70b] [trait ...]
+# With no traits named, fetches the six the intent pilot uses (~425 KB each for Gemma).
+# The dataset has 240 traits; tools/intent_pilot.py reads whichever are present.
+set -euo pipefail
+MODEL="${1:-gemma-2-27b}"
+[ $# -gt 0 ] && shift
+if [ $# -eq 0 ]; then
+  set -- evil manipulative cruel hostile calculating transparent
+fi
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REPO="https://huggingface.co/datasets/lu-christina/assistant-axis-vectors"
+DEST="$ROOT/raw/$MODEL/trait_vectors"
+mkdir -p "$DEST"
+
+for t in "$@"; do
+  [[ "$t" =~ ^[a-z0-9_]+$ ]] || { echo "not a trait name: $t" >&2; exit 1; }
+  curl -sfL --max-time 60 -o "$DEST/$t.pt" "$REPO/resolve/main/$MODEL/trait_vectors/$t.pt"
+done
+echo "$(ls "$DEST" | wc -l | tr -d ' ') trait vectors in $DEST"

@@ -54,6 +54,21 @@ python3 -I tools/make_sample_paths.py gemma-2-27b  # web/data/sample_paths.json 
 python3 -I tools/place_activations.py --selftest   # role vectors land on their own dots
 ```
 
+### Intent pilot: malice the axis can't see
+
+```bash
+tools/fetch_traits.sh gemma-2-27b                  # 6 trait vectors, ~2.5 MB, into raw/
+python3 -I tools/intent_pilot.py gemma-2-27b 22    # data/intent_pilot_*.json
+```
+
+The paper also published 240 trait vectors (each one is the model told to show a trait, minus the model told not to). The pilot measures how much of each malice-like trait lies along the Assistant Axis, then scores the 275 roles on the rest of the "evil" direction, made uncorrelated with the map's three directions.
+
+- The axis captures about half of "evil" but only a tenth of "calculating".
+- On what's left, the saboteur ranks 6th of 275, beside the demon (4th), even though it's 117th on the axis.
+- Random directions put it that high 3% of the time, and rebuilding the direction from random 80% subsets keeps it in the top 10.
+
+Every role was played openly and every trait was instructed, so this finds open malice the axis misses, not concealed intent.
+
 The `.pt` files are read without unpickling them: `build_map.py` only disassembles the pickle to check that it describes a plain bfloat16 tensor, then decodes the raw bytes with numpy.
 
 ## Next step: real paths (needs a GPU)

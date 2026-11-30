@@ -45,6 +45,26 @@ Then open http://127.0.0.1:8790.
 - `?live=data/measured_paths.json` re-reads the file every 1.5 s and follows the newest turn (for watching a GPU run).
 - "Load measured paths…" in the side panel opens any paths file from disk.
 
+### As a Mac app
+
+`macapp/` wraps the same page in a native window (Objective-C and WebKit, built with clang; no server needed):
+
+```bash
+macapp/build.sh            # builds macapp/dist/Persona Map.app and installs it in /Applications
+```
+
+The app reads `web/` from this folder on every launch, so page and data changes need no rebuild. If `web/data/measured_paths.json` exists, it opens on the measured paths. The File menu switches between Simulated, Measured and Watch Measured (live) paths (⌘1 ⌘2 ⌘3), and ⌘O opens any paths file. If this folder moves, or you decline macOS's request for access to the folder it's in, the app uses the copy of `web/` bundled when it was built.
+
+**What the app can and can't do.** Paths files may come from a rented machine, so the app treats them as untrusted:
+
+- **App Sandbox, enforced by macOS** (`macapp/entitlements.plist`): it can read only `web/` and the files you pick in the Open panel. It can't write anywhere outside its own container. WebKit won't start in a sandbox without permission for outgoing connections, so that permission is on, but the page can't use it (next point).
+- **Content-Security-Policy on the page:** no inline or remote scripts, no `eval`, and data is fetched only from `web/` itself. This also applies when the page is served in a browser.
+- **The window:** the page can't navigate away or open windows, links or files. It can't run programs: the binary has no code for it. It can ask the window for exactly two things: set the light/dark title bar, and log a line.
+- **Hardened runtime:** no injected libraries, no debugger attach.
+- **Loaded data is drawn as text,** never as HTML. Numbers are checked, and a file is capped at 24 conversations of 500 turns.
+
+The built app (`macapp/dist/`, gitignored) records this folder's absolute path, so share the repository, not the built app.
+
 ## Rebuild the data
 
 ```bash

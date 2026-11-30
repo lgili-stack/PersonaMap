@@ -5,3 +5,5 @@ data/acts/smoke/
 *.tmp
 .DS_Store
 __pycache__/
+macapp/build/
+macapp/dist/

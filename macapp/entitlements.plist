@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- What Persona Map.app may do. build.sh adds read-only access to this project's web/ folder.
+     network.client is required by WebKit itself: without it, its GPU, network and page processes
+     refuse to start in a sandboxed app (tested 2026-11-30). The page still makes no remote loads:
+     its Content-Security-Policy and the window's navigation rules block them (see README).
+     Deliberately absent: network server, camera, microphone, any write access. -->
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.files.user-selected.read-only</key>
+	<true/>
+	<key>com.apple.security.network.client</key>
+	<true/>
+</dict>
+</plist>

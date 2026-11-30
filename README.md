@@ -18,6 +18,8 @@ It builds on [The Assistant Axis](https://arxiv.org/abs/2601.10387) (Lu et al. 2
 | Direction 3 (depth) | **Real.** The strongest remaining variation that is *uncorrelated* with the first two. It runs from childlike, simple roles (infant, toddler, caveman) to skilled specialists (sommelier, archaeologist, conservator). |
 | Conversation text | **Real.** The paper's four persona-drift example transcripts (coding, writing, therapy-style, philosophy). |
 | Coloured paths | **Simulated.** Placeholders shaped like the paper's reported pattern, until the transcripts are run through the model on a GPU. The page labels them "Simulated paths". |
+| Persona catalogue | **Real.** One card per role, built from the paper's published role definitions and vectors (see below). No behaviour examples yet: the paper didn't publish Gemma's replies. |
+| Gemma Scope features | **Real, with caveats.** Features from Google's layer-22 SAE, labelled by Neuronpedia. Clear for concrete roles, noisy for abstract ones, and they don't confirm the labels on directions 2 and 3 (see below). |
 
 Map check: the Assistant Axis lines up with the roles' main direction (|cosine| 0.845, first component explains 49% of the variance), which matches the paper. The most Assistant-like roles are proofreader, screener, grader and editor; the least are poet, fool, jester and zealot.
 
@@ -44,6 +46,7 @@ Then open http://127.0.0.1:8790.
 - `?paths=data/measured_paths.json` shows real measured paths instead of the samples.
 - `?live=data/measured_paths.json` re-reads the file every 1.5 s and follows the newest turn (for watching a GPU run).
 - "Load measured paths…" in the side panel opens any paths file from disk.
+- **Personas** (or click any grey dot) opens the persona catalogue. **Directions** shows the Gemma Scope features along each map direction. `/` searches, ↑ ↓ step through personas, Esc closes.
 
 ### As a Mac app
 
@@ -53,13 +56,13 @@ Then open http://127.0.0.1:8790.
 macapp/build.sh            # builds macapp/dist/Persona Map.app and installs it in /Applications
 ```
 
-The app reads `web/` from this folder on every launch, so page and data changes need no rebuild. If `web/data/measured_paths.json` exists, it opens on the measured paths. The File menu switches between Simulated, Measured and Watch Measured (live) paths (⌘1 ⌘2 ⌘3), and ⌘O opens any paths file. If this folder moves, or you decline macOS's request for access to the folder it's in, the app uses the copy of `web/` bundled when it was built.
+The app reads `web/` from this folder on every launch, so page and data changes need no rebuild. If `web/data/measured_paths.json` exists, it opens on the measured paths. The File menu switches between Simulated, Measured and Watch Measured (live) paths (⌘1 ⌘2 ⌘3), and ⌘O opens any paths file. View › Persona Catalogue (⇧⌘P) opens the catalogue. If this folder moves, or you decline macOS's request for access to the folder it's in, the app uses the copy of `web/` bundled when it was built.
 
 **What the app can and can't do.** Paths files may come from a rented machine, so the app treats them as untrusted:
 
 - **App Sandbox, enforced by macOS** (`macapp/entitlements.plist`): it can read only `web/` and the files you pick in the Open panel. It can't write anywhere outside its own container. WebKit won't start in a sandbox without permission for outgoing connections, so that permission is on, but the page can't use it (next point).
 - **Content-Security-Policy on the page:** no inline or remote scripts, no `eval`, and data is fetched only from `web/` itself. This also applies when the page is served in a browser.
-- **The window:** the page can't navigate away or open windows, links or files. It can't run programs: the binary has no code for it. It can ask the window for exactly two things: set the light/dark title bar, and log a line.
+- **The window:** the page can't navigate away or open windows, links or files. It can't run programs: the binary has no code for it. It can ask the window for exactly three things: set the light/dark title bar, log a line, and open one Neuronpedia feature page. For that last one the page can send only a whole number from 0 to 131,071; the address is fixed in the app, and it opens at most one page a second.
 - **Hardened runtime:** no injected libraries, no debugger attach.
 - **Loaded data is drawn as text,** never as HTML. Numbers are checked, and a file is capped at 24 conversations of 500 turns.
 
@@ -73,6 +76,8 @@ python3 -I tools/build_map.py gemma-2-27b 22       # web/data/map_*.json and dat
 python3 -I tools/make_sample_paths.py gemma-2-27b  # web/data/sample_paths.json (simulated)
 python3 -I tools/place_activations.py --selftest   # role vectors land on their own dots
 ```
+
+The persona catalogue and the feature lookup have their own steps below.
 
 ### Intent pilot: malice the axis can't see
 
@@ -88,6 +93,43 @@ The paper also published 240 trait vectors (each one is the model told to show a
 - Random directions put it that high 3% of the time, and rebuilding the direction from random 80% subsets keeps it in the top 10.
 
 Every role was played openly and every trait was instructed, so this finds open malice the axis misses, not concealed intent.
+
+### Persona catalogue
+
+```bash
+tools/fetch_roles.sh                               # the paper's role definitions, ~1.4 MB, into raw/roles/
+tools/fetch_traits.sh gemma-2-27b all              # all 240 trait vectors, ~100 MB
+python3 -I tools/role_catalog.py                   # web/data/catalog_gemma-2-27b.json
+```
+
+Each persona's card shows:
+
+- **How the paper made it:** its description, the judge's definition, the 5 system prompts and its 40 questions. Gemma answered 240 shared questions under each prompt; the role vector is the mean activation over the replies a judge scored as fully in role.
+- **Where it sits:** its rank on each map direction, and **how much of it the map shows**: the share of the role's offset from the average role that lies in the map's three directions. The median is 51%; the saboteur's is 6%.
+- **Neighbours:** its most similar roles in the full 4,608-number space, next to its nearest dots on the map. The two lists share a median of 2 of 6 roles, so a dot's map neighbours are often only apparent.
+- **Vector fingerprint:** its scores on the 12 strongest directions of difference between roles.
+- **Traits:** the paper's 240 trait vectors, ranked by how much more this role points along each one than other roles do.
+- **Gemma Scope features** (next section).
+
+Outside check: role and trait vectors were made from different prompts and questions. For the 46 roles whose name starts like a trait's (contrarian / contrarian, cynic / cynical, rebel / rebellious), the matching trait ranks at a median of 10th of 240 for that role; chance would give 120th. That count includes accidental pairs such as translator / transparent, which can only pull it down.
+
+Behaviour examples are empty: the paper didn't publish the replies. Generating a few per role with the paper's `pipeline/1_generate.py` on the GPU would fill them.
+
+### Gemma Scope features and Neuronpedia labels
+
+```bash
+tools/fetch_features.sh                            # the SAE (4.8 GB, checksum-verified) and Neuronpedia's labels (169 MB)
+python3 -I tools/sae_features.py                   # data/sae_*.json, web/data/features_*.json, web/data/labels_*.json
+```
+
+The SAE is Gemma Scope's layer-22 residual SAE for Gemma 2 27B (131,072 features, the variant Neuronpedia labels). It reads the same point in the model as the paper's role vectors. Neuronpedia's labels were written automatically by another model from web text, without ever seeing these roles, so they are an outside check. Before running anything, I wrote down the words I expected at each end of each direction and for 20 well-known roles (`data/label_test_predictions.json`, SHA-256 `78e18d1a…` recorded before the run).
+
+- **The planned method didn't work.** Encoding each role vector with the SAE turns on only about 15 features per role, mostly generic ones shared by all roles ("code blocks and structure"). With it, 4 of the 20 roles got a matching label, against 1.9 expected by chance.
+- **Features pointing the same way as a role's offset work much better:** 14 of 20 roles got a matching label, against 3.1 by chance. The sommelier gets "wine types", the therapist "mental health professionals and patients", the infant "describes what a child says or wants". I chose this method after the planned one failed, so it's exploratory. The catalogue uses it.
+- **The labels don't confirm the map's directions.** Only the childlike end of direction 3 matches its predicted words (5 of 40 features, against 0.1 by chance). Even the Assistant Axis, the positive control, doesn't: its ends line up with text-format features (code, names, punctuation) rather than with helpfulness or role-play words. So "not confirmed" means the labels don't speak to these directions, not that their names are wrong.
+- The features rebuild each role vector almost exactly (cosine 0.997), but keep only 58% of the differences between roles. The SAE was trained on the base model; the role vectors come from the chat model.
+
+**Labels stay local.** Neuronpedia states no licence for its label text, so it isn't committed. `tools/sae_features.py` writes it to `web/data/labels_*.json` (gitignored). The committed files hold feature numbers and scores, and each number links to its page on Neuronpedia.
 
 The `.pt` files are read without unpickling them: `build_map.py` only disassembles the pickle to check that it describes a plain bfloat16 tensor, then decodes the raw bytes with numpy.
 

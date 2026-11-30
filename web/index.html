@@ -16,6 +16,7 @@
     <span class="spacer"></span>
     <span class="pill sim" id="kind">Simulated paths</span>
     <span class="pill live" id="livepill">Live</span>
+    <button id="catbtn" title="Every persona: how it was made, where it sits, what's inside it">Personas</button>
     <button id="theme" title="Switch light / dark">Theme</button>
   </header>
 
@@ -42,6 +43,10 @@
         <h2>Selected conversation</h2>
         <div class="card" id="card"></div>
       </section>
+      <section>
+        <h2>Persona catalogue</h2>
+        <p class="muted">Click any grey dot, or open <b>Personas</b>, for its card: how the paper elicited it, how faithfully the map shows it, its true neighbours, traits and Gemma Scope features.</p>
+      </section>
       <section class="about">
         <h2>What you're looking at</h2>
         <p><b>The grey dots are real.</b> Each is one of 275 character roles, placed using the published role vectors for <span id="modelname">the model</span>. Nearer dots are larger and brighter.</p>
@@ -53,6 +58,33 @@
         <p class="src" id="credit"></p>
       </section>
     </aside>
+
+    <div class="catalog" id="catalog" hidden>
+      <div class="cat-bar">
+        <div class="tabs" role="tablist">
+          <button id="tab-roles" class="on" role="tab">Personas</button>
+          <button id="tab-dirs" role="tab">Directions</button>
+        </div>
+        <input type="search" id="catsearch" placeholder="Search name, description or trait  ( / )" aria-label="Search personas">
+        <select id="catsort" aria-label="Sort personas">
+          <option value="az">A–Z</option>
+          <option value="x-">Most Assistant-like</option>
+          <option value="x+">Least Assistant-like</option>
+          <option value="fid">Best shown by the map</option>
+          <option value="fid-">Worst shown by the map</option>
+        </select>
+        <span class="spacer"></span>
+        <button id="catclose" title="Back to the map (Esc)">Close</button>
+      </div>
+      <div class="cat-body" id="catbody">
+        <div class="cat-side">
+          <div class="cat-count" id="catcount"></div>
+          <div class="cat-list" id="catlist"></div>
+        </div>
+        <div class="cat-card" id="catcard"></div>
+      </div>
+      <div class="cat-dirs" id="catdirs" hidden></div>
+    </div>
   </div>
 
   <footer>
@@ -74,5 +106,6 @@
 </div>
 
 <script src="app.js"></script>
+<script src="catalog.js"></script>
 </body>
 </html>

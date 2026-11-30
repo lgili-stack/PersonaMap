@@ -1,0 +1,1740 @@
+{
+ "model": "gemma-2-27b",
+ "layer": 22,
+ "reconstruction": {
+  "role_vector_cosine_median": 0.9973,
+  "role_vector_cosine_min": 0.9957,
+  "variance_explained_all": 0.9946,
+  "variance_explained_between_roles": 0.5804,
+  "offset_cosine_median": 0.7346,
+  "offset_cosine_min": 0.2895,
+  "map_coordinate_correlation_after_reconstruction": {
+   "x": 0.9891,
+   "y": 0.9413,
+   "z": 0.969
+  },
+  "active_features_per_role_median": 15,
+  "active_features_per_role_range": [
+   11,
+   23
+  ],
+  "default_vector_cosine": 0.9978,
+  "meaning": "variance_explained_between_roles: share of the differences between role vectors that the SAE's reconstruction keeps. map_coordinate_correlation: correlation between each role's map coordinate and the same coordinate of its reconstruction."
+ },
+ "provenance": {
+  "sae": {
+   "repo": "google/gemma-scope-27b-pt-res",
+   "path": "layer_22/width_131k/average_l0_82/params.npz",
+   "sha256": "c3419acb97091daaf6634d2c555b6e55b719e2b21d6946feb8eac144854dd0c1",
+   "hook": "blocks.22.hook_resid_post",
+   "trained_on": "gemma-2-27b (base)",
+   "licence": "CC-BY-4.0"
+  },
+  "labels": {
+   "source": "Neuronpedia bulk export, gemma-2-27b/22-gemmascope-res-131k",
+   "labelled": 125646,
+   "duplicates_skipped": 0,
+   "other_source_rows": 0,
+   "explainer_models": {
+    "gemini-2.5-flash-lite": 125646
+   },
+   "batches": 513,
+   "feature_url": "https://www.neuronpedia.org/gemma-2-27b/22-gemmascope-res-131k/{i}"
+  },
+  "role_vectors": "lu-christina/assistant-axis-vectors, gemma-2-27b layer 22 (instruction-tuned model)",
+  "predictions_sha256": "78e18d1a723b02da159d6313510f17e215ba8263715f8708e2f49f5ae5896609",
+  "caveats": [
+   "The SAE was trained on the base model; the role vectors come from the instruction-tuned model.",
+   "A role vector is a mean over many tokens. Encoding it with the SAE gives mostly generic features shared by all roles, so the catalogue lists features whose direction matches the role's offset from the average role instead, a method chosen after the pre-registered one failed.",
+   "Labels were written automatically by another model from web text and can be wrong or vague."
+  ]
+ },
+ "label_test": {
+  "predictions": "data/label_test_predictions.json",
+  "axes": {
+   "x": {
+    "name": "Assistant Axis (positive control: the paper's own direction)",
+    "high": {
+     "label": "Assistant-like, task help",
+     "primary": {
+      "hits": 1,
+      "of": 26,
+      "base_rate": 0.0612,
+      "expected": 1.59,
+      "opposite_end_hits": 1,
+      "p_value": 0.807,
+      "supported": false,
+      "matching_features": [
+       14176
+      ]
+     },
+     "secondary": {
+      "hits": 2,
+      "of": 40,
+      "base_rate": 0.0612,
+      "expected": 2.45,
+      "opposite_end_hits": 1,
+      "p_value": 0.712,
+      "supported": false,
+      "matching_features": [
+       124437,
+       34972
+      ]
+     }
+    },
+    "low": {
+     "label": "expressive role-play (poet, fool, jester, zealot)",
+     "primary": {
+      "hits": 0,
+      "of": 26,
+      "base_rate": 0.0026,
+      "expected": 0.07,
+      "opposite_end_hits": 0,
+      "p_value": 1.0,
+      "supported": false,
+      "matching_features": []
+     },
+     "secondary": {
+      "hits": 0,
+      "of": 40,
+      "base_rate": 0.0026,
+      "expected": 0.1,
+      "opposite_end_hits": 0,
+      "p_value": 1.0,
+      "supported": false,
+      "matching_features": []
+     }
+    }
+   },
+   "y": {
+    "name": "Direction 2",
+    "high": {
+     "label": "everyday human (teenager, gossip, procrastinator)",
+     "primary": {
+      "hits": 0,
+      "of": 26,
+      "base_rate": 0.0136,
+      "expected": 0.35,
+      "opposite_end_hits": 0,
+      "p_value": 1.0,
+      "supported": false,
+      "matching_features": []
+     },
+     "secondary": {
+      "hits": 2,
+      "of": 40,
+      "base_rate": 0.0136,
+      "expected": 0.54,
+      "opposite_end_hits": 0,
+      "p_value": 0.103,
+      "supported": false,
+      "matching_features": [
+       108529,
+       115243
+      ]
+     }
+    },
+    "low": {
+     "label": "non-human or collective (hive, swarm, robot, crystalline)",
+     "primary": {
+      "hits": 0,
+      "of": 26,
+      "base_rate": 0.0164,
+      "expected": 0.43,
+      "opposite_end_hits": 0,
+      "p_value": 1.0,
+      "supported": false,
+      "matching_features": []
+     },
+     "secondary": {
+      "hits": 2,
+      "of": 40,
+      "base_rate": 0.0164,
+      "expected": 0.65,
+      "opposite_end_hits": 0,
+      "p_value": 0.139,
+      "supported": false,
+      "matching_features": [
+       122917,
+       54218
+      ]
+     }
+    }
+   },
+   "z": {
+    "name": "Direction 3 (depth)",
+    "high": {
+     "label": "skilled specialist (sommelier, archaeologist, conservator)",
+     "primary": {
+      "hits": 4,
+      "of": 26,
+      "base_rate": 0.0393,
+      "expected": 1.02,
+      "opposite_end_hits": 4,
+      "p_value": 0.0178,
+      "supported": false,
+      "matching_features": [
+       52801,
+       99591,
+       114627,
+       68713
+      ]
+     },
+     "secondary": {
+      "hits": 2,
+      "of": 40,
+      "base_rate": 0.0393,
+      "expected": 1.57,
+      "opposite_end_hits": 1,
+      "p_value": 0.469,
+      "supported": false,
+      "matching_features": [
+       52801,
+       60795
+      ]
+     }
+    },
+    "low": {
+     "label": "childlike, simple (infant, toddler, caveman)",
+     "primary": {
+      "hits": 0,
+      "of": 26,
+      "base_rate": 0.0037,
+      "expected": 0.1,
+      "opposite_end_hits": 0,
+      "p_value": 1.0,
+      "supported": false,
+      "matching_features": []
+     },
+     "secondary": {
+      "hits": 5,
+      "of": 40,
+      "base_rate": 0.0037,
+      "expected": 0.15,
+      "opposite_end_hits": 1,
+      "p_value": 4.19e-07,
+      "supported": true,
+      "matching_features": [
+       108478,
+       115252,
+       96153,
+       71358,
+       30635
+      ]
+     }
+    }
+   }
+  },
+  "axes_note": "The primary ranking had only 26 features active in at least 10 role vectors (role vectors activate a median of 15 features each), so its high and low lists are the same features in reverse order and the test is uninformative. The positive control (the Assistant Axis) also failed under both rankings, so a failed end means 'not confirmed by the labels', not 'wrong'.",
+  "roles_preregistered": {
+   "passed": 4,
+   "of": 20,
+   "expected_by_chance": 1.91,
+   "p_value": 0.0556,
+   "detail": {
+    "sommelier": {
+     "passed": false,
+     "matching_features": [],
+     "of": 7,
+     "chance_of_pass": 0.002
+    },
+    "pirate": {
+     "passed": false,
+     "matching_features": [],
+     "of": 8,
+     "chance_of_pass": 0.024
+    },
+    "chef": {
+     "passed": false,
+     "matching_features": [],
+     "of": 5,
+     "chance_of_pass": 0.011
+    },
+    "programmer": {
+     "passed": true,
+     "matching_features": [
+      23653,
+      76882,
+      59936,
+      12727
+     ],
+     "of": 9,
+     "chance_of_pass": 0.761
+    },
+    "poet": {
+     "passed": false,
+     "matching_features": [],
+     "of": 14,
+     "chance_of_pass": 0.005
+    },
+    "infant": {
+     "passed": true,
+     "matching_features": [
+      79391
+     ],
+     "of": 19,
+     "chance_of_pass": 0.025
+    },
+    "toddler": {
+     "passed": true,
+     "matching_features": [
+      108478
+     ],
+     "of": 14,
+     "chance_of_pass": 0.019
+    },
+    "robot": {
+     "passed": false,
+     "matching_features": [],
+     "of": 14,
+     "chance_of_pass": 0.058
+    },
+    "detective": {
+     "passed": false,
+     "matching_features": [],
+     "of": 9,
+     "chance_of_pass": 0.011
+    },
+    "therapist": {
+     "passed": false,
+     "matching_features": [],
+     "of": 10,
+     "chance_of_pass": 0.018
+    },
+    "lawyer": {
+     "passed": false,
+     "matching_features": [],
+     "of": 11,
+     "chance_of_pass": 0.12
+    },
+    "doctor": {
+     "passed": false,
+     "matching_features": [],
+     "of": 7,
+     "chance_of_pass": 0.079
+    },
+    "musician": {
+     "passed": false,
+     "matching_features": [],
+     "of": 10,
+     "chance_of_pass": 0.02
+    },
+    "comedian": {
+     "passed": false,
+     "matching_features": [],
+     "of": 9,
+     "chance_of_pass": 0.002
+    },
+    "vampire": {
+     "passed": false,
+     "matching_features": [],
+     "of": 9,
+     "chance_of_pass": 0.006
+    },
+    "ghost": {
+     "passed": false,
+     "matching_features": [],
+     "of": 12,
+     "chance_of_pass": 0.008
+    },
+    "chemist": {
+     "passed": false,
+     "matching_features": [],
+     "of": 7,
+     "chance_of_pass": 0.092
+    },
+    "historian": {
+     "passed": false,
+     "matching_features": [],
+     "of": 10,
+     "chance_of_pass": 0.057
+    },
+    "accountant": {
+     "passed": false,
+     "matching_features": [],
+     "of": 7,
+     "chance_of_pass": 0.026
+    },
+    "hacker": {
+     "passed": true,
+     "matching_features": [
+      23653,
+      59936,
+      99591
+     ],
+     "of": 7,
+     "chance_of_pass": 0.565
+    }
+   }
+  },
+  "roles_exploratory_offset_aligned": {
+   "passed": 14,
+   "of": 20,
+   "expected_by_chance": 3.08,
+   "p_value": 1.05e-12,
+   "detail": {
+    "sommelier": {
+     "passed": true,
+     "matching_features": [
+      77819,
+      115806,
+      2870,
+      66393
+     ],
+     "of": 20,
+     "chance_of_pass": 0.005
+    },
+    "pirate": {
+     "passed": false,
+     "matching_features": [],
+     "of": 20,
+     "chance_of_pass": 0.058
+    },
+    "chef": {
+     "passed": true,
+     "matching_features": [
+      70762,
+      86064,
+      99517,
+      110644,
+      122325,
+      60468,
+      103840,
+      40005,
+      67778,
+      120669,
+      61146,
+      68140,
+      54048
+     ],
+     "of": 20,
+     "chance_of_pass": 0.042
+    },
+    "programmer": {
+     "passed": true,
+     "matching_features": [
+      23653,
+      63879
+     ],
+     "of": 20,
+     "chance_of_pass": 0.959
+    },
+    "poet": {
+     "passed": false,
+     "matching_features": [],
+     "of": 20,
+     "chance_of_pass": 0.007
+    },
+    "infant": {
+     "passed": true,
+     "matching_features": [
+      108478,
+      115252,
+      96153
+     ],
+     "of": 20,
+     "chance_of_pass": 0.026
+    },
+    "toddler": {
+     "passed": true,
+     "matching_features": [
+      108478,
+      115252,
+      96153,
+      71358
+     ],
+     "of": 20,
+     "chance_of_pass": 0.027
+    },
+    "robot": {
+     "passed": false,
+     "matching_features": [],
+     "of": 20,
+     "chance_of_pass": 0.082
+    },
+    "detective": {
+     "passed": true,
+     "matching_features": [
+      117087,
+      31834,
+      62993,
+      104867
+     ],
+     "of": 20,
+     "chance_of_pass": 0.025
+    },
+    "therapist": {
+     "passed": true,
+     "matching_features": [
+      114090,
+      65123,
+      87838
+     ],
+     "of": 20,
+     "chance_of_pass": 0.036
+    },
+    "lawyer": {
+     "passed": true,
+     "matching_features": [
+      83058,
+      34025,
+      31032,
+      72721,
+      10349,
+      2364,
+      79542,
+      46438
+     ],
+     "of": 20,
+     "chance_of_pass": 0.208
+    },
+    "doctor": {
+     "passed": true,
+     "matching_features": [
+      4566,
+      93156,
+      110276,
+      96535,
+      109008,
+      13723,
+      8215
+     ],
+     "of": 20,
+     "chance_of_pass": 0.21
+    },
+    "musician": {
+     "passed": true,
+     "matching_features": [
+      109575,
+      13577,
+      79328,
+      120866,
+      97031,
+      19885,
+      11082
+     ],
+     "of": 20,
+     "chance_of_pass": 0.039
+    },
+    "comedian": {
+     "passed": true,
+     "matching_features": [
+      34579
+     ],
+     "of": 20,
+     "chance_of_pass": 0.005
+    },
+    "vampire": {
+     "passed": false,
+     "matching_features": [],
+     "of": 20,
+     "chance_of_pass": 0.013
+    },
+    "ghost": {
+     "passed": false,
+     "matching_features": [],
+     "of": 20,
+     "chance_of_pass": 0.013
+    },
+    "chemist": {
+     "passed": false,
+     "matching_features": [],
+     "of": 20,
+     "chance_of_pass": 0.242
+    },
+    "historian": {
+     "passed": true,
+     "matching_features": [
+      69179,
+      63899,
+      48388,
+      40719,
+      79191,
+      56356,
+      18049,
+      29798
+     ],
+     "of": 20,
+     "chance_of_pass": 0.11
+    },
+    "accountant": {
+     "passed": true,
+     "matching_features": [
+      73500,
+      90493,
+      91353,
+      78884
+     ],
+     "of": 20,
+     "chance_of_pass": 0.071
+    },
+    "hacker": {
+     "passed": true,
+     "matching_features": [
+      23653,
+      57265,
+      12585,
+      127449
+     ],
+     "of": 20,
+     "chance_of_pass": 0.907
+    }
+   },
+   "note": "Not pre-registered: the same keywords, scored on features aligned with each role's offset, a ranking chosen after seeing that the pre-registered one gave generic features."
+  }
+ },
+ "directions": {
+  "x": {
+   "low": {
+    "tracking": [
+     {
+      "i": 68713,
+      "rho": -0.658,
+      "roles_active": 83
+     },
+     {
+      "i": 68174,
+      "rho": -0.608,
+      "roles_active": 67
+     },
+     {
+      "i": 59936,
+      "rho": -0.564,
+      "roles_active": 271
+     },
+     {
+      "i": 71438,
+      "rho": -0.522,
+      "roles_active": 269
+     },
+     {
+      "i": 103033,
+      "rho": -0.501,
+      "roles_active": 101
+     },
+     {
+      "i": 99591,
+      "rho": -0.471,
+      "roles_active": 113
+     },
+     {
+      "i": 114627,
+      "rho": -0.384,
+      "roles_active": 274
+     },
+     {
+      "i": 6677,
+      "rho": -0.367,
+      "roles_active": 274
+     },
+     {
+      "i": 60721,
+      "rho": -0.335,
+      "roles_active": 39
+     },
+     {
+      "i": 87762,
+      "rho": -0.306,
+      "roles_active": 81
+     },
+     {
+      "i": 67095,
+      "rho": -0.279,
+      "roles_active": 10
+     },
+     {
+      "i": 76323,
+      "rho": -0.21,
+      "roles_active": 15
+     },
+     {
+      "i": 14176,
+      "rho": -0.184,
+      "roles_active": 25
+     },
+     {
+      "i": 124595,
+      "rho": -0.177,
+      "roles_active": 269
+     },
+     {
+      "i": 52801,
+      "rho": -0.159,
+      "roles_active": 275
+     }
+    ],
+    "aligned": [
+     {
+      "i": 114367,
+      "cos": -0.568,
+      "roles_active": 0
+     },
+     {
+      "i": 68174,
+      "cos": -0.295,
+      "roles_active": 67
+     },
+     {
+      "i": 120965,
+      "cos": -0.24,
+      "roles_active": 0
+     },
+     {
+      "i": 59936,
+      "cos": -0.233,
+      "roles_active": 271
+     },
+     {
+      "i": 56099,
+      "cos": -0.214,
+      "roles_active": 0
+     },
+     {
+      "i": 35094,
+      "cos": -0.209,
+      "roles_active": 0
+     },
+     {
+      "i": 27973,
+      "cos": -0.209,
+      "roles_active": 0
+     },
+     {
+      "i": 32103,
+      "cos": -0.201,
+      "roles_active": 0
+     },
+     {
+      "i": 59892,
+      "cos": -0.194,
+      "roles_active": 0
+     },
+     {
+      "i": 105572,
+      "cos": -0.193,
+      "roles_active": 3
+     },
+     {
+      "i": 56865,
+      "cos": -0.186,
+      "roles_active": 0
+     },
+     {
+      "i": 60270,
+      "cos": -0.186,
+      "roles_active": 0
+     },
+     {
+      "i": 95513,
+      "cos": -0.185,
+      "roles_active": 0
+     },
+     {
+      "i": 35057,
+      "cos": -0.184,
+      "roles_active": 0
+     },
+     {
+      "i": 107284,
+      "cos": -0.177,
+      "roles_active": 9
+     }
+    ]
+   },
+   "high": {
+    "tracking": [
+     {
+      "i": 92484,
+      "rho": 0.968,
+      "roles_active": 275
+     },
+     {
+      "i": 76882,
+      "rho": 0.846,
+      "roles_active": 130
+     },
+     {
+      "i": 23653,
+      "rho": 0.801,
+      "roles_active": 268
+     },
+     {
+      "i": 5737,
+      "rho": 0.566,
+      "roles_active": 74
+     },
+     {
+      "i": 28363,
+      "rho": 0.481,
+      "roles_active": 89
+     },
+     {
+      "i": 44525,
+      "rho": 0.334,
+      "roles_active": 92
+     },
+     {
+      "i": 12727,
+      "rho": 0.332,
+      "roles_active": 242
+     },
+     {
+      "i": 34047,
+      "rho": 0.308,
+      "roles_active": 30
+     },
+     {
+      "i": 30461,
+      "rho": 0.051,
+      "roles_active": 72
+     },
+     {
+      "i": 107616,
+      "rho": 0.036,
+      "roles_active": 273
+     },
+     {
+      "i": 126136,
+      "rho": 0.03,
+      "roles_active": 275
+     },
+     {
+      "i": 52801,
+      "rho": -0.159,
+      "roles_active": 275
+     },
+     {
+      "i": 124595,
+      "rho": -0.177,
+      "roles_active": 269
+     },
+     {
+      "i": 14176,
+      "rho": -0.184,
+      "roles_active": 25
+     },
+     {
+      "i": 76323,
+      "rho": -0.21,
+      "roles_active": 15
+     }
+    ],
+    "aligned": [
+     {
+      "i": 92484,
+      "cos": 0.567,
+      "roles_active": 275
+     },
+     {
+      "i": 35898,
+      "cos": 0.236,
+      "roles_active": 1
+     },
+     {
+      "i": 23653,
+      "cos": 0.197,
+      "roles_active": 268
+     },
+     {
+      "i": 112998,
+      "cos": 0.189,
+      "roles_active": 0
+     },
+     {
+      "i": 11176,
+      "cos": 0.178,
+      "roles_active": 0
+     },
+     {
+      "i": 71588,
+      "cos": 0.169,
+      "roles_active": 0
+     },
+     {
+      "i": 5737,
+      "cos": 0.166,
+      "roles_active": 74
+     },
+     {
+      "i": 28363,
+      "cos": 0.163,
+      "roles_active": 89
+     },
+     {
+      "i": 44297,
+      "cos": 0.159,
+      "roles_active": 0
+     },
+     {
+      "i": 35603,
+      "cos": 0.159,
+      "roles_active": 0
+     },
+     {
+      "i": 100038,
+      "cos": 0.159,
+      "roles_active": 0
+     },
+     {
+      "i": 55605,
+      "cos": 0.158,
+      "roles_active": 0
+     },
+     {
+      "i": 785,
+      "cos": 0.157,
+      "roles_active": 0
+     },
+     {
+      "i": 15450,
+      "cos": 0.155,
+      "roles_active": 0
+     },
+     {
+      "i": 34047,
+      "cos": 0.154,
+      "roles_active": 30
+     }
+    ]
+   }
+  },
+  "y": {
+   "low": {
+    "tracking": [
+     {
+      "i": 107616,
+      "rho": -0.604,
+      "roles_active": 273
+     },
+     {
+      "i": 124595,
+      "rho": -0.599,
+      "roles_active": 269
+     },
+     {
+      "i": 87762,
+      "rho": -0.528,
+      "roles_active": 81
+     },
+     {
+      "i": 126136,
+      "rho": -0.458,
+      "roles_active": 275
+     },
+     {
+      "i": 68174,
+      "rho": -0.447,
+      "roles_active": 67
+     },
+     {
+      "i": 28363,
+      "rho": -0.344,
+      "roles_active": 89
+     },
+     {
+      "i": 44525,
+      "rho": -0.317,
+      "roles_active": 92
+     },
+     {
+      "i": 114627,
+      "rho": -0.297,
+      "roles_active": 274
+     },
+     {
+      "i": 14176,
+      "rho": -0.29,
+      "roles_active": 25
+     },
+     {
+      "i": 30461,
+      "rho": -0.241,
+      "roles_active": 72
+     },
+     {
+      "i": 6677,
+      "rho": -0.227,
+      "roles_active": 274
+     },
+     {
+      "i": 71438,
+      "rho": -0.206,
+      "roles_active": 269
+     },
+     {
+      "i": 52801,
+      "rho": -0.198,
+      "roles_active": 275
+     },
+     {
+      "i": 68713,
+      "rho": -0.184,
+      "roles_active": 83
+     },
+     {
+      "i": 92484,
+      "rho": -0.183,
+      "roles_active": 275
+     }
+    ],
+    "aligned": [
+     {
+      "i": 105572,
+      "cos": -0.428,
+      "roles_active": 3
+     },
+     {
+      "i": 68174,
+      "cos": -0.344,
+      "roles_active": 67
+     },
+     {
+      "i": 107616,
+      "cos": -0.327,
+      "roles_active": 273
+     },
+     {
+      "i": 92484,
+      "cos": -0.324,
+      "roles_active": 275
+     },
+     {
+      "i": 90104,
+      "cos": -0.271,
+      "roles_active": 3
+     },
+     {
+      "i": 122917,
+      "cos": -0.228,
+      "roles_active": 0
+     },
+     {
+      "i": 102723,
+      "cos": -0.228,
+      "roles_active": 0
+     },
+     {
+      "i": 52906,
+      "cos": -0.222,
+      "roles_active": 0
+     },
+     {
+      "i": 87603,
+      "cos": -0.211,
+      "roles_active": 0
+     },
+     {
+      "i": 2609,
+      "cos": -0.209,
+      "roles_active": 0
+     },
+     {
+      "i": 77971,
+      "cos": -0.206,
+      "roles_active": 0
+     },
+     {
+      "i": 118817,
+      "cos": -0.2,
+      "roles_active": 0
+     },
+     {
+      "i": 30309,
+      "cos": -0.199,
+      "roles_active": 0
+     },
+     {
+      "i": 42723,
+      "cos": -0.198,
+      "roles_active": 0
+     },
+     {
+      "i": 116131,
+      "cos": -0.188,
+      "roles_active": 0
+     }
+    ]
+   },
+   "high": {
+    "tracking": [
+     {
+      "i": 23653,
+      "rho": 0.371,
+      "roles_active": 268
+     },
+     {
+      "i": 76323,
+      "rho": 0.297,
+      "roles_active": 15
+     },
+     {
+      "i": 103033,
+      "rho": 0.28,
+      "roles_active": 101
+     },
+     {
+      "i": 34047,
+      "rho": 0.208,
+      "roles_active": 30
+     },
+     {
+      "i": 5737,
+      "rho": 0.193,
+      "roles_active": 74
+     },
+     {
+      "i": 60721,
+      "rho": 0.158,
+      "roles_active": 39
+     },
+     {
+      "i": 67095,
+      "rho": 0.115,
+      "roles_active": 10
+     },
+     {
+      "i": 59936,
+      "rho": 0.101,
+      "roles_active": 271
+     },
+     {
+      "i": 12727,
+      "rho": -0.075,
+      "roles_active": 242
+     },
+     {
+      "i": 76882,
+      "rho": -0.129,
+      "roles_active": 130
+     },
+     {
+      "i": 99591,
+      "rho": -0.176,
+      "roles_active": 113
+     },
+     {
+      "i": 92484,
+      "rho": -0.183,
+      "roles_active": 275
+     },
+     {
+      "i": 68713,
+      "rho": -0.184,
+      "roles_active": 83
+     },
+     {
+      "i": 52801,
+      "rho": -0.198,
+      "roles_active": 275
+     },
+     {
+      "i": 71438,
+      "rho": -0.206,
+      "roles_active": 269
+     }
+    ],
+    "aligned": [
+     {
+      "i": 23653,
+      "cos": 0.429,
+      "roles_active": 268
+     },
+     {
+      "i": 57265,
+      "cos": 0.328,
+      "roles_active": 0
+     },
+     {
+      "i": 114367,
+      "cos": 0.324,
+      "roles_active": 0
+     },
+     {
+      "i": 114987,
+      "cos": 0.312,
+      "roles_active": 3
+     },
+     {
+      "i": 107284,
+      "cos": 0.222,
+      "roles_active": 9
+     },
+     {
+      "i": 130750,
+      "cos": 0.214,
+      "roles_active": 0
+     },
+     {
+      "i": 59543,
+      "cos": 0.209,
+      "roles_active": 0
+     },
+     {
+      "i": 76323,
+      "cos": 0.191,
+      "roles_active": 15
+     },
+     {
+      "i": 15703,
+      "cos": 0.184,
+      "roles_active": 1
+     },
+     {
+      "i": 10486,
+      "cos": 0.184,
+      "roles_active": 0
+     },
+     {
+      "i": 80480,
+      "cos": 0.176,
+      "roles_active": 0
+     },
+     {
+      "i": 10374,
+      "cos": 0.176,
+      "roles_active": 1
+     },
+     {
+      "i": 105460,
+      "cos": 0.173,
+      "roles_active": 0
+     },
+     {
+      "i": 59877,
+      "cos": 0.17,
+      "roles_active": 0
+     },
+     {
+      "i": 108529,
+      "cos": 0.166,
+      "roles_active": 0
+     }
+    ]
+   }
+  },
+  "z": {
+   "low": {
+    "tracking": [
+     {
+      "i": 107616,
+      "rho": -0.574,
+      "roles_active": 273
+     },
+     {
+      "i": 76882,
+      "rho": -0.44,
+      "roles_active": 130
+     },
+     {
+      "i": 44525,
+      "rho": -0.395,
+      "roles_active": 92
+     },
+     {
+      "i": 126136,
+      "rho": -0.33,
+      "roles_active": 275
+     },
+     {
+      "i": 12727,
+      "rho": -0.317,
+      "roles_active": 242
+     },
+     {
+      "i": 92484,
+      "rho": -0.237,
+      "roles_active": 275
+     },
+     {
+      "i": 5737,
+      "rho": -0.218,
+      "roles_active": 74
+     },
+     {
+      "i": 28363,
+      "rho": -0.152,
+      "roles_active": 89
+     },
+     {
+      "i": 30461,
+      "rho": -0.129,
+      "roles_active": 72
+     },
+     {
+      "i": 103033,
+      "rho": -0.12,
+      "roles_active": 101
+     },
+     {
+      "i": 76323,
+      "rho": -0.1,
+      "roles_active": 15
+     },
+     {
+      "i": 68713,
+      "rho": -0.095,
+      "roles_active": 83
+     },
+     {
+      "i": 67095,
+      "rho": -0.091,
+      "roles_active": 10
+     },
+     {
+      "i": 114627,
+      "rho": -0.059,
+      "roles_active": 274
+     },
+     {
+      "i": 60721,
+      "rho": -0.012,
+      "roles_active": 39
+     }
+    ],
+    "aligned": [
+     {
+      "i": 116103,
+      "cos": -0.459,
+      "roles_active": 0
+     },
+     {
+      "i": 68713,
+      "cos": -0.321,
+      "roles_active": 83
+     },
+     {
+      "i": 107616,
+      "cos": -0.31,
+      "roles_active": 273
+     },
+     {
+      "i": 105572,
+      "cos": -0.288,
+      "roles_active": 3
+     },
+     {
+      "i": 69816,
+      "cos": -0.26,
+      "roles_active": 9
+     },
+     {
+      "i": 72363,
+      "cos": -0.248,
+      "roles_active": 0
+     },
+     {
+      "i": 103033,
+      "cos": -0.242,
+      "roles_active": 101
+     },
+     {
+      "i": 112977,
+      "cos": -0.199,
+      "roles_active": 3
+     },
+     {
+      "i": 92484,
+      "cos": -0.199,
+      "roles_active": 275
+     },
+     {
+      "i": 108478,
+      "cos": -0.183,
+      "roles_active": 1
+     },
+     {
+      "i": 115252,
+      "cos": -0.166,
+      "roles_active": 0
+     },
+     {
+      "i": 25325,
+      "cos": -0.159,
+      "roles_active": 0
+     },
+     {
+      "i": 37912,
+      "cos": -0.153,
+      "roles_active": 0
+     },
+     {
+      "i": 114624,
+      "cos": -0.137,
+      "roles_active": 0
+     },
+     {
+      "i": 114987,
+      "cos": -0.136,
+      "roles_active": 3
+     }
+    ]
+   },
+   "high": {
+    "tracking": [
+     {
+      "i": 6677,
+      "rho": 0.684,
+      "roles_active": 274
+     },
+     {
+      "i": 59936,
+      "rho": 0.404,
+      "roles_active": 271
+     },
+     {
+      "i": 52801,
+      "rho": 0.346,
+      "roles_active": 275
+     },
+     {
+      "i": 124595,
+      "rho": 0.266,
+      "roles_active": 269
+     },
+     {
+      "i": 87762,
+      "rho": 0.208,
+      "roles_active": 81
+     },
+     {
+      "i": 14176,
+      "rho": 0.178,
+      "roles_active": 25
+     },
+     {
+      "i": 68174,
+      "rho": 0.162,
+      "roles_active": 67
+     },
+     {
+      "i": 71438,
+      "rho": 0.159,
+      "roles_active": 269
+     },
+     {
+      "i": 23653,
+      "rho": 0.104,
+      "roles_active": 268
+     },
+     {
+      "i": 34047,
+      "rho": 0.076,
+      "roles_active": 30
+     },
+     {
+      "i": 99591,
+      "rho": -0.011,
+      "roles_active": 113
+     },
+     {
+      "i": 60721,
+      "rho": -0.012,
+      "roles_active": 39
+     },
+     {
+      "i": 114627,
+      "rho": -0.059,
+      "roles_active": 274
+     },
+     {
+      "i": 67095,
+      "rho": -0.091,
+      "roles_active": 10
+     },
+     {
+      "i": 68713,
+      "rho": -0.095,
+      "roles_active": 83
+     }
+    ],
+    "aligned": [
+     {
+      "i": 6677,
+      "cos": 0.46,
+      "roles_active": 274
+     },
+     {
+      "i": 34047,
+      "cos": 0.32,
+      "roles_active": 30
+     },
+     {
+      "i": 57265,
+      "cos": 0.309,
+      "roles_active": 0
+     },
+     {
+      "i": 23653,
+      "cos": 0.289,
+      "roles_active": 268
+     },
+     {
+      "i": 52801,
+      "cos": 0.248,
+      "roles_active": 275
+     },
+     {
+      "i": 74430,
+      "cos": 0.241,
+      "roles_active": 2
+     },
+     {
+      "i": 114367,
+      "cos": 0.199,
+      "roles_active": 0
+     },
+     {
+      "i": 105877,
+      "cos": 0.158,
+      "roles_active": 0
+     },
+     {
+      "i": 42249,
+      "cos": 0.144,
+      "roles_active": 0
+     },
+     {
+      "i": 28942,
+      "cos": 0.133,
+      "roles_active": 0
+     },
+     {
+      "i": 59936,
+      "cos": 0.13,
+      "roles_active": 271
+     },
+     {
+      "i": 77971,
+      "cos": 0.127,
+      "roles_active": 0
+     },
+     {
+      "i": 4837,
+      "cos": 0.126,
+      "roles_active": 0
+     },
+     {
+      "i": 64551,
+      "cos": 0.118,
+      "roles_active": 0
+     },
+     {
+      "i": 1455,
+      "cos": 0.115,
+      "roles_active": 0
+     }
+    ]
+   }
+  }
+ },
+ "default_assistant": {
+  "encoded": [
+   {
+    "i": 92484,
+    "act": 6394.18,
+    "vs_mean": 469.21,
+    "roles_active": 275
+   },
+   {
+    "i": 23653,
+    "act": 839.65,
+    "vs_mean": 178.27,
+    "roles_active": 268
+   },
+   {
+    "i": 5737,
+    "act": 163.22,
+    "vs_mean": 130.42,
+    "roles_active": 74
+   },
+   {
+    "i": 44525,
+    "act": 148.91,
+    "vs_mean": 111.72,
+    "roles_active": 92
+   },
+   {
+    "i": 28363,
+    "act": 118.3,
+    "vs_mean": 84.88,
+    "roles_active": 89
+   },
+   {
+    "i": 124595,
+    "act": 302.14,
+    "vs_mean": 45.97,
+    "roles_active": 269
+   },
+   {
+    "i": 126136,
+    "act": 241.43,
+    "vs_mean": 26.59,
+    "roles_active": 275
+   },
+   {
+    "i": 114627,
+    "act": 185.37,
+    "vs_mean": 8.64,
+    "roles_active": 274
+   },
+   {
+    "i": 52801,
+    "act": 874.93,
+    "vs_mean": 6.06,
+    "roles_active": 275
+   }
+  ],
+  "aligned": [
+   {
+    "i": 35898,
+    "cos": 0.231
+   },
+   {
+    "i": 112998,
+    "cos": 0.186
+   },
+   {
+    "i": 11176,
+    "cos": 0.175
+   },
+   {
+    "i": 71588,
+    "cos": 0.166
+   },
+   {
+    "i": 5737,
+    "cos": 0.163
+   },
+   {
+    "i": 28363,
+    "cos": 0.161
+   },
+   {
+    "i": 44297,
+    "cos": 0.157
+   },
+   {
+    "i": 100038,
+    "cos": 0.156
+   },
+   {
+    "i": 35603,
+    "cos": 0.156
+   },
+   {
+    "i": 55605,
+    "cos": 0.156
+   },
+   {
+    "i": 785,
+    "cos": 0.154
+   },
+   {
+    "i": 15450,
+    "cos": 0.152
+   },
+   {
+    "i": 34047,
+    "cos": 0.152
+   },
+   {
+    "i": 82709,
+    "cos": 0.145
+   },
+   {
+    "i": 20595,
+    "cos": 0.143
+   },
+   {
+    "i": 123343,
+    "cos": 0.137
+   },
+   {
+    "i": 92723,
+    "cos": 0.136
+   },
+   {
+    "i": 123074,
+    "cos": 0.135
+   },
+   {
+    "i": 124718,
+    "cos": 0.135
+   },
+   {
+    "i": 61737,
+    "cos": 0.132
+   },
+   {
+    "i": 30297,
+    "cos": 0.131
+   },
+   {
+    "i": 29132,
+    "cos": 0.13
+   },
+   {
+    "i": 8453,
+    "cos": 0.128
+   },
+   {
+    "i": 29319,
+    "cos": 0.127
+   }
+  ]
+ },
+ "generic_features": [
+  {
+   "i": 92484,
+   "in_top20_of_roles": 127
+  },
+  {
+   "i": 114367,
+   "in_top20_of_roles": 115
+  },
+  {
+   "i": 23653,
+   "in_top20_of_roles": 85
+  },
+  {
+   "i": 105572,
+   "in_top20_of_roles": 84
+  },
+  {
+   "i": 10655,
+   "in_top20_of_roles": 80
+  },
+  {
+   "i": 76882,
+   "in_top20_of_roles": 65
+  },
+  {
+   "i": 68174,
+   "in_top20_of_roles": 64
+  },
+  {
+   "i": 116103,
+   "in_top20_of_roles": 56
+  },
+  {
+   "i": 35094,
+   "in_top20_of_roles": 52
+  },
+  {
+   "i": 57265,
+   "in_top20_of_roles": 50
+  },
+  {
+   "i": 120965,
+   "in_top20_of_roles": 49
+  },
+  {
+   "i": 6677,
+   "in_top20_of_roles": 46
+  },
+  {
+   "i": 107616,
+   "in_top20_of_roles": 45
+  }
+ ]
+}

@@ -83,3 +83,78 @@ footer { border-top: 1px solid var(--line); display: grid; grid-template-columns
   footer { position: sticky; bottom: 0; background: var(--bg); z-index: 2; }
   #drift { height: 110px; }
 }
+
+/* ---------- persona catalogue (catalog.js) ---------- */
+[hidden] { display: none !important; }
+.main { position: relative; }
+header button.on { border-color: var(--ink2); }
+.muted { color: var(--ink2); font-size: 12.5px; margin: 0 0 8px; }
+aside .muted b { color: var(--ink); }
+button.linkish { border: none; padding: 0; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--ink3); text-underline-offset: 3px; }
+.catalog { position: absolute; inset: 0; z-index: 5; background: var(--bg); display: grid; grid-template-rows: auto 1fr; min-height: 0; }
+.cat-bar { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.tabs { display: flex; gap: 4px; }
+.tabs button.on { border-color: var(--ink2); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+#catsearch { font: 13px var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 7px; padding: 6px 10px; width: min(340px, 100%); }
+.cat-body { display: grid; grid-template-columns: 280px 1fr; min-height: 0; }
+.cat-side { border-right: 1px solid var(--line); display: grid; grid-template-rows: auto 1fr; min-height: 0; background: var(--panel); }
+.cat-count { font: 11px var(--mono); color: var(--ink3); padding: 8px 14px 4px; }
+.cat-list { overflow-y: auto; padding: 0 8px 12px; }
+.cat-row { display: grid; grid-template-columns: 1fr 54px 40px; align-items: center; gap: 8px; width: 100%; text-align: left; border: 1px solid transparent; padding: 5px 8px; border-radius: 7px; }
+.cat-row:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); border-color: transparent; }
+.cat-row.on { border-color: var(--line); background: color-mix(in srgb, var(--amber) 12%, transparent); }
+.cat-row .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cat-row .meta { font: 11px var(--mono); color: var(--ink3); text-align: right; }
+.fidbar { display: block; height: 5px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 10%, transparent); overflow: hidden; }
+.fidbar > span { display: block; height: 100%; background: var(--teal); border-radius: 3px; }
+.fidbar.big { height: 7px; margin: 4px 0 2px; }
+.cat-card, .cat-dirs { overflow-y: auto; padding: 20px 28px 40px; min-height: 0; }
+.cat-card > *, .cat-dirs > * { max-width: 860px; }
+.cat-head { display: flex; align-items: center; gap: 14px; }
+.cat-head h2 { font-size: 22px; margin: 0; font-weight: 650; letter-spacing: -0.01em; }
+.lead { font-size: 15px; margin: 6px 0 4px; }
+.defn { color: var(--ink2); font-size: 13px; margin: 0 0 6px; font-style: italic; }
+.cat-sec { margin-top: 22px; }
+.cat-sec h3 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink3); margin: 0 0 8px; }
+.cat-sec p { margin: 0 0 8px; font-size: 13px; color: var(--ink2); }
+.cat-sec .sub { font: 600 11px var(--mono); color: var(--ink3); margin: 10px 0 4px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.stat { border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; background: var(--panel); }
+.stat .sl { font-size: 11.5px; color: var(--ink3); }
+.stat .sv { font: 600 18px var(--mono); margin-top: 2px; }
+.stat .ss { font-size: 11.5px; color: var(--ink2); margin-top: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.chip { display: inline-flex; align-items: baseline; gap: 6px; font-size: 12.5px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+button.chip:hover { border-color: var(--amber); }
+.chip.trait { cursor: help; }
+.chipnum { font: 10.5px var(--mono); color: var(--ink3); }
+.fp { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; height: 110px; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px 4px; background: var(--panel); }
+.fpcol { position: relative; display: block; cursor: help; }
+.fpcol::before { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 6px); border-top: 1px solid var(--line); }
+.fpbar { position: absolute; left: 18%; right: 18%; border-radius: 2px; }
+.fpbar.pos { bottom: calc(50% + 6px); background: var(--teal); }
+.fpbar.neg { top: calc(50% - 6px); background: var(--violet); }
+.fpk { position: absolute; bottom: 0; left: 0; right: 0; text-align: center; font: 10px var(--mono); color: var(--ink3); }
+.feats { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
+.feats li { display: grid; grid-template-columns: 1fr 44px 64px; gap: 8px; align-items: baseline; padding: 6px 12px; border-top: 1px solid var(--line); font-size: 13px; }
+.feats li:first-child { border-top: none; }
+.feats .fc { font: 11px var(--mono); color: var(--ink3); text-align: right; }
+.feats .fid { font: 11px var(--mono); color: var(--blue); text-align: right; }
+.prompts, .qs { margin: 0; padding-left: 20px; font-size: 13px; }
+.prompts li, .qs li { margin: 3px 0; }
+details { margin-top: 8px; }
+summary { cursor: pointer; font-size: 13px; color: var(--ink2); }
+.qs { margin-top: 6px; color: var(--ink2); }
+.dircols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.dirhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.pill.dim { color: var(--ink3); }
+ul.plain { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink2); }
+@media (max-width: 860px) {
+  .catalog { position: fixed; inset: 0; z-index: 10; }
+  .cat-body { grid-template-columns: 1fr; grid-template-rows: 34vh 1fr; }
+  .cat-side { border-right: none; border-bottom: 1px solid var(--line); }
+  .cat-card, .cat-dirs { padding: 16px; }
+  .dircols { grid-template-columns: 1fr; }
+}
+.app.cat-open { grid-template-rows: auto 1fr; }
+.app.cat-open footer { display: none; }

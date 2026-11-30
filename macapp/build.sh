@@ -45,8 +45,8 @@ plutil -replace ShellBG -string "$BG" "$P"
 plutil -replace ShellBGDark -string "$BG_DARK" "$P"
 
 echo "→ sign (App Sandbox + hardened runtime)"
-# The sandbox lets the app read only web/ (and files picked in the Open panel). No network
-# entitlement, no write access outside the app's own container. The absolute path lives only in
+# The sandbox lets the app read only web/ (and files picked in the Open panel), with no write access
+# outside the app's own container. network.client is on only because WebKit needs it (entitlements.plist). The absolute path lives only in
 # build/ and the built app, which are not committed.
 ENT="$BUILD/entitlements.plist"
 cp "$HERE/entitlements.plist" "$ENT"

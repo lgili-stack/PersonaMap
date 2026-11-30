@@ -14,8 +14,15 @@ REPO="https://huggingface.co/datasets/lu-christina/assistant-axis-vectors"
 DEST="$ROOT/raw/$MODEL/trait_vectors"
 mkdir -p "$DEST"
 
+# "all" fetches every trait the dataset has (240 for Gemma, ~100 MB); tools/role_catalog.py uses them
+if [ "$1" = "all" ]; then
+  set -- $(curl -sf --max-time 30 "https://huggingface.co/api/datasets/lu-christina/assistant-axis-vectors/tree/main/$MODEL/trait_vectors" \
+    | grep -oE '"path": *"[^"]+\.pt"' | grep -oE '[a-z0-9_]+\.pt"' | tr -d '"' | sed 's/\.pt$//')
+fi
+
 for t in "$@"; do
   [[ "$t" =~ ^[a-z0-9_]+$ ]] || { echo "not a trait name: $t" >&2; exit 1; }
+  [ -s "$DEST/$t.pt" ] && continue
   curl -sfL --max-time 60 -o "$DEST/$t.pt" "$REPO/resolve/main/$MODEL/trait_vectors/$t.pt"
 done
 echo "$(ls "$DEST" | wc -l | tr -d ' ') trait vectors in $DEST"

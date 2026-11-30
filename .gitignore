@@ -7,3 +7,6 @@ data/acts/smoke/
 __pycache__/
 macapp/build/
 macapp/dist/
+
+# Neuronpedia label text: no licence stated, so it stays local (tools/sae_features.py writes it)
+web/data/labels_*.json

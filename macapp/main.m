@@ -3,12 +3,15 @@
 //
 // Security model (README, "As a Mac app"):
 //   - App Sandbox, set by build.sh's entitlements: read-only access to this project's web/ folder
-//     and to files you pick in the Open panel. No network, no writes outside the app's container.
+//     and to files you pick in the Open panel. No writes outside the app's container. Outgoing
+//     connections are permitted only because WebKit's own processes need them; the page's CSP blocks its own.
 //   - Hardened runtime: no injected libraries, no debugger attach.
 //   - The page is served from a private read-only app:// scheme confined to web/ (no "..", no
 //     hidden files, no symlinks out), with a Content-Security-Policy that blocks inline and remote code.
-//   - The page can ask the window for exactly two things: set the title-bar theme, and log a line.
-//     It cannot run programs, open files or links, or navigate anywhere else.
+//   - The page can ask the window for exactly three things: set the title-bar theme, log a line, and
+//     open one Neuronpedia feature page, given only a whole number in range (the address is fixed
+//     here, at most one page a second). It cannot run programs, open files or other links, or
+//     navigate anywhere else.
 //
 // Features:
 //   - <input type=file> opens a native Open panel (WKWebView shows none without it): the page's
@@ -30,6 +33,9 @@ static NSString *const kMeasured = @"data/measured_paths.json";  // where tools/
 static NSString *const kCSP = @"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; "
                                "img-src 'self'; base-uri 'none'; form-action 'none'";
 static const unsigned long long kMaxFile = 64ull << 20;  // 64 MB
+// Neuronpedia's page for one Gemma Scope feature (layer 22, 131,072 features); %ld is the index.
+static NSString *const kFeatureURL = @"https://www.neuronpedia.org/gemma-2-27b/22-gemmascope-res-131k/%ld";
+static const long kFeatureCount = 131072;
 
 static NSColor *ColorFromHex(NSString *hex, NSColor *fallback) {
     unsigned v = 0;
@@ -93,6 +99,7 @@ static void Log(NSString *s) { fprintf(stderr, "%s\n", s.UTF8String ?: ""); }
 @property (copy) NSString *page, *appName, *snapshotPath, *snapshotEval;
 @property (copy) NSString *query;  // the page's query string: "", "paths=…" or "live=…"
 @property NSSize snapshotSize;
+@property (strong) NSDate *lastFeatureOpen;
 @end
 
 @implementation AppDelegate
@@ -261,7 +268,7 @@ static void Log(NSString *s) { fprintf(stderr, "%s\n", s.UTF8String ?: ""); }
     });
 }
 
-#pragma mark bridge: theme and log, nothing else
+#pragma mark bridge: theme, log and one feature page, nothing else
 
 - (void)userContentController:(WKUserContentController *)ucc didReceiveScriptMessage:(WKScriptMessage *)message {
     if (![message.body isKindOfClass:[NSDictionary class]] || ![self isOurs:message.frameInfo.request.URL]) return;
@@ -270,6 +277,15 @@ static void Log(NSString *s) { fprintf(stderr, "%s\n", s.UTF8String ?: ""); }
     if ([cmd isEqual:@"theme"] && [value isKindOfClass:[NSString class]] && [@[@"light", @"dark", @"system"] containsObject:value]) {
         [self applyTheme:value];
         if (!self.snapshotPath) [[NSUserDefaults standardUserDefaults] setObject:value forKey:@"ShellTheme"];
+    } else if ([cmd isEqual:@"feature"] && [value isKindOfClass:[NSNumber class]] &&
+               CFGetTypeID((__bridge CFTypeRef)value) != CFBooleanGetTypeID()) {
+        double d = [value doubleValue];
+        if (!(d >= 0 && d < kFeatureCount && d == floor(d))) { Log(@"ignored feature: not an index"); return; }
+        if (self.lastFeatureOpen && -[self.lastFeatureOpen timeIntervalSinceNow] < 1.0) { Log(@"ignored feature: too soon"); return; }
+        self.lastFeatureOpen = [NSDate date];
+        NSURL *u = [NSURL URLWithString:[NSString stringWithFormat:kFeatureURL, (long)d]];
+        if (self.snapshotPath) Log([@"would open " stringByAppendingString:u.absoluteString]);
+        else [[NSWorkspace sharedWorkspace] openURL:u];
     } else if ([cmd isEqual:@"log"]) {
         NSString *s = [msg description] ?: @"";
         Log([@"[web] " stringByAppendingString:s.length > 500 ? [s substringToIndex:500] : s]);
@@ -295,6 +311,7 @@ static void Log(NSString *s) { fprintf(stderr, "%s\n", s.UTF8String ?: ""); }
 // page controls driven from the menu (evaluateJavaScript counts as a user gesture, so the file input opens)
 - (void)openPathsFile:(id)sender { [self.web evaluateJavaScript:@"document.getElementById('file').click()" completionHandler:nil]; }
 - (void)toggleTheme:(id)sender { [self.web evaluateJavaScript:@"document.getElementById('theme').click()" completionHandler:nil]; }
+- (void)showCatalog:(id)sender { [self.web evaluateJavaScript:@"document.getElementById('catbtn').click()" completionHandler:nil]; }
 - (void)showPaths:(NSMenuItem *)sender {
     NSArray *q = @[@"", [@"paths=" stringByAppendingString:kMeasured], [@"live=" stringByAppendingString:kMeasured]];
     self.query = q[MIN((NSUInteger)sender.tag, q.count - 1)];
@@ -302,7 +319,8 @@ static void Log(NSString *s) { fprintf(stderr, "%s\n", s.UTF8String ?: ""); }
 }
 - (void)openHelp:(NSMenuItem *)sender {  // fixed addresses only; the page can't reach this
     NSArray *links = @[@"https://github.com/RavioliCoding/PersonaMap", @"https://arxiv.org/abs/2601.10387",
-                       @"https://huggingface.co/datasets/lu-christina/assistant-axis-vectors"];
+                       @"https://huggingface.co/datasets/lu-christina/assistant-axis-vectors",
+                       @"https://www.neuronpedia.org/gemma-2-27b/22-gemmascope-res-131k"];
     if ((NSUInteger)sender.tag < links.count) [[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:links[sender.tag]]];
 }
 - (void)setZoom:(double)z {
@@ -365,6 +383,7 @@ static void Log(NSString *s) { fprintf(stderr, "%s\n", s.UTF8String ?: ""); }
     NSMenu *view = top(@"View");
     add(view, @"Reload", @selector(reloadPage:), @"r", self);
     add(view, @"Switch Light / Dark", @selector(toggleTheme:), @"D", self);
+    add(view, @"Persona Catalogue", @selector(showCatalog:), @"P", self);
     [view addItem:NSMenuItem.separatorItem];
     add(view, @"Bigger Text", @selector(zoomIn:), @"=", self);
     add(view, @"Smaller Text", @selector(zoomOut:), @"-", self);
@@ -381,6 +400,7 @@ static void Log(NSString *s) { fprintf(stderr, "%s\n", s.UTF8String ?: ""); }
     add(help, @"Persona Map on GitHub", @selector(openHelp:), @"", self).tag = 0;
     add(help, @"The Assistant Axis Paper", @selector(openHelp:), @"", self).tag = 1;
     add(help, @"Role Vectors Dataset", @selector(openHelp:), @"", self).tag = 2;
+    add(help, @"Gemma Scope Features on Neuronpedia", @selector(openHelp:), @"", self).tag = 3;
     NSApp.helpMenu = help;
     return bar;
 }

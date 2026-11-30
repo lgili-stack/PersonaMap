@@ -28,6 +28,7 @@ const S = {
   map: null, paths: null, t: 0, playing: false, speed: 1, last: 0,
   hidden: new Set(), focus: null, hover: null, colors: {}, B: null,
   cam: { ...VIEWS.angle }, camAnim: null, spin: false, drag: null, pointers: new Map(), proj: [],
+  marked: null, down: null, // marked: the persona last opened in the catalogue (catalog.js)
 };
 
 // ---------- data ----------
@@ -126,7 +127,7 @@ const pretty = (name) => name.replace(/_/g, " ");
 function readColors() {
   const cs = getComputedStyle(document.documentElement);
   const v = (n) => cs.getPropertyValue(n).trim();
-  S.colors = { ink: v("--ink"), ink2: v("--ink2"), ink3: v("--ink3"), line: v("--line"), glow: +v("--glow") || 0.5 };
+  S.colors = { ink: v("--ink"), ink2: v("--ink2"), ink3: v("--ink3"), line: v("--line"), amber: v("--amber"), glow: +v("--glow") || 0.5 };
   S.paths?.conversations.forEach((c, k) => {
     c.color = v(DOMAIN_COLOR[c.domain] || DOMAIN_COLOR[c.id] || SPARE_COLORS[k % SPARE_COLORS.length]);
   });
@@ -274,6 +275,21 @@ function drawMap() {
     const p = byName.get(S.hover.name);
     if (p) { ctx.strokeStyle = C.ink; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI * 2); ctx.stroke(); }
   }
+  if (S.marked) {
+    const p = byName.get(S.marked);
+    if (p) {
+      ctx.strokeStyle = C.amber; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x, p.y, 9, 0, Math.PI * 2); ctx.stroke();
+      roleText(S.marked, C.amber, 1);
+    }
+  }
+}
+function roleAt(mx, my) {
+  let best = null, bd = 100;
+  for (const { r: q, p } of S.proj) {
+    const d = (p.x - mx) ** 2 + (p.y - my) ** 2;
+    if (d < bd) { bd = d; best = q; }
+  }
+  return best;
 }
 
 function drawDrift() {
@@ -351,7 +367,10 @@ function renderCard() {
   card.append(head);
   if (c.topic) card.append(el("div", "topic", c.topic));
   const near = el("div", "near");
-  near.append("Nearest role on this map: ", el("b", null, pretty(nearestRole(t).name)));
+  const nr = nearestRole(t).name, nb = el("button", "linkish", pretty(nr));
+  nb.title = "Open this persona in the catalogue";
+  nb.addEventListener("click", () => { if (typeof openPersona === "function") openPersona(nr); });
+  near.append("Nearest role on this map: ", nb);
   card.append(near);
   const plain = (s) => s.replace(/\*\*(.+?)\*\*/g, "$1");
   const u = el("div", "msg user"); u.append(el("span", "who", "User"), plain(t.user) || "(no user message)");
@@ -465,6 +484,7 @@ function bind() {
   $("spin").addEventListener("click", () => setSpin(!S.spin));
   document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => goView(b.dataset.view)));
   document.addEventListener("keydown", (e) => {
+    if (typeof catalogOpen === "function" && catalogOpen()) return; // catalog.js handles its own keys
     if (e.target.tagName === "INPUT" && e.target.type !== "range") return;
     if (e.code === "Space") { e.preventDefault(); $("play").click(); }
     if (e.code === "ArrowLeft") { e.preventDefault(); step(-1); }
@@ -483,6 +503,7 @@ function bind() {
   mapCv.addEventListener("pointerdown", (e) => {
     mapCv.setPointerCapture(e.pointerId);
     S.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    S.down = S.pointers.size === 1 ? { x: e.clientX, y: e.clientY } : null;
     if (S.pointers.size === 1) {
       S.drag = { x: e.clientX, y: e.clientY, yaw: S.cam.yaw, pitch: S.cam.pitch };
       S.camAnim = null; setSpin(false);
@@ -507,15 +528,11 @@ function bind() {
       redraw();
       return;
     }
-    let best = null, bd = 100;
-    for (const { r: q, p } of S.proj) {
-      const d = (p.x - mx) ** 2 + (p.y - my) ** 2;
-      if (d < bd) { bd = d; best = q; }
-    }
+    const best = roleAt(mx, my);
     S.hover = best;
     const tip = $("tip");
     if (best) {
-      tip.textContent = pretty(best.name);
+      tip.textContent = `${pretty(best.name)} · click for details`;
       tip.style.left = `${mx + 12}px`; tip.style.top = `${my - 28}px`; tip.style.display = "block";
     } else tip.style.display = "none";
     if (!looping) drawMap();
@@ -523,6 +540,12 @@ function bind() {
   const release = (e) => {
     S.pointers.delete(e.pointerId);
     if (S.pointers.size === 0) { S.drag = null; mapCv.classList.remove("dragging"); }
+    // a click (not a drag) on a grey dot opens that persona in the catalogue
+    if (e.type === "pointerup" && S.down && Math.hypot(e.clientX - S.down.x, e.clientY - S.down.y) < 5) {
+      const r = mapCv.getBoundingClientRect(), hit = roleAt(e.clientX - r.left, e.clientY - r.top);
+      if (hit && typeof openPersona === "function") openPersona(hit.name);
+    }
+    if (S.pointers.size === 0) S.down = null;
   };
   mapCv.addEventListener("pointerup", release);
   mapCv.addEventListener("pointercancel", release);

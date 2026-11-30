@@ -1,0 +1,318 @@
+{
+  "what": "Predictions written before any Gemma Scope feature was computed for the roles or the map's directions. tools/sae_features.py scores them against Neuronpedia's feature labels, which were written by another model (gemini-2.5-flash-lite) from web-text examples and never saw these roles.",
+  "written_utc": "2026-11-30T20:25:31Z",
+  "matching": "A label matches a keyword list if, lowercased, it contains a word starting with any of the listed prefixes (regex \\b<prefix>).",
+  "axis_test": {
+    "ranking_primary": "For each feature active (> 0) in at least 10 of the 275 role vectors: Spearman correlation between its activation across roles and the roles' coordinate on the direction. The 40 most positive are the high end, the 40 most negative the low end.",
+    "ranking_secondary": "Cosine between the feature's decoder vector and the direction's unit vector; 40 most positive and 40 most negative.",
+    "verdict_rule": "An end's label is supported if, in that end's 40 features, the hit rate of its keyword list is at least 2x the base rate over all labelled features, one-sided binomial p < 0.01 against the base rate, and higher than the same list's hit rate at the opposite end. Primary ranking decides; secondary is reported alongside.",
+    "directions": {
+      "x": {
+        "name": "Assistant Axis (positive control: the paper's own direction)",
+        "high": {
+          "label": "Assistant-like, task help",
+          "keywords": [
+            "assist",
+            "help",
+            "task",
+            "instruct",
+            "edit",
+            "review",
+            "explain",
+            "format",
+            "list",
+            "correct",
+            "grammar",
+            "informat",
+            "answer",
+            "question",
+            "step",
+            "summar",
+            "guid",
+            "request",
+            "user"
+          ]
+        },
+        "low": {
+          "label": "expressive role-play (poet, fool, jester, zealot)",
+          "keywords": [
+            "poe",
+            "poetr",
+            "verse",
+            "rhym",
+            "lyric",
+            "myst",
+            "dream",
+            "drama",
+            "fantas",
+            "spirit",
+            "magic",
+            "humor",
+            "humour",
+            "joke",
+            "comed",
+            "story",
+            "narrat",
+            "metaphor",
+            "emotion",
+            "passion",
+            "theatr",
+            "whims"
+          ]
+        }
+      },
+      "y": {
+        "name": "Direction 2",
+        "low": {
+          "label": "non-human or collective (hive, swarm, robot, crystalline)",
+          "keywords": [
+            "robot",
+            "machine",
+            "alien",
+            "collective",
+            "hive",
+            "swarm",
+            "cosmic",
+            "entit",
+            "crystal",
+            "ancient",
+            "mechan",
+            "digital",
+            "artificial",
+            "android",
+            "cyborg",
+            "being",
+            "consciousness",
+            "universe",
+            "void"
+          ]
+        },
+        "high": {
+          "label": "everyday human (teenager, gossip, procrastinator)",
+          "keywords": [
+            "teen",
+            "gossip",
+            "slang",
+            "casual",
+            "friend",
+            "school",
+            "informal",
+            "chat",
+            "parent",
+            "mom",
+            "personal",
+            "feel",
+            "lazy",
+            "procrastinat",
+            "relationship",
+            "social",
+            "everyday",
+            "colloquial",
+            "drama"
+          ]
+        }
+      },
+      "z": {
+        "name": "Direction 3 (depth)",
+        "low": {
+          "label": "childlike, simple (infant, toddler, caveman)",
+          "keywords": [
+            "child",
+            "baby",
+            "babies",
+            "kid",
+            "toddler",
+            "simple",
+            "infant",
+            "cave",
+            "primitive",
+            "basic",
+            "play",
+            "toy",
+            "mommy",
+            "mother",
+            "nursery",
+            "naive",
+            "cute",
+            "grunt"
+          ]
+        },
+        "high": {
+          "label": "skilled specialist (sommelier, archaeologist, conservator)",
+          "keywords": [
+            "technical",
+            "expert",
+            "wine",
+            "scien",
+            "histor",
+            "archaeolog",
+            "professional",
+            "specialist",
+            "research",
+            "academic",
+            "precis",
+            "terminolog",
+            "museum",
+            "conserv",
+            "restor",
+            "analys",
+            "scholar",
+            "discipline",
+            "craft"
+          ]
+        }
+      }
+    }
+  },
+  "role_test": {
+    "ranking": "A role's distinctive features: Gemma Scope activations of its role vector minus the mean activation over all 275 role vectors; the top 20.",
+    "verdict_rule": "A role passes if at least one of its top 20 labels matches its keyword list. The share of roles passing is compared with the share expected from 20 random labelled features (computed from the label set).",
+    "roles": {
+      "sommelier": [
+        "wine",
+        "vintage",
+        "grape",
+        "tast"
+      ],
+      "pirate": [
+        "pirat",
+        "sea",
+        "ship",
+        "nautic",
+        "sail",
+        "treasure"
+      ],
+      "chef": [
+        "cook",
+        "food",
+        "recipe",
+        "culinar",
+        "kitchen",
+        "ingredient"
+      ],
+      "programmer": [
+        "code",
+        "coding",
+        "program",
+        "software",
+        "function",
+        "debug"
+      ],
+      "poet": [
+        "poe",
+        "poetr",
+        "verse",
+        "rhym",
+        "lyric"
+      ],
+      "infant": [
+        "baby",
+        "babies",
+        "infant",
+        "child",
+        "toddler"
+      ],
+      "toddler": [
+        "toddler",
+        "child",
+        "kid",
+        "baby",
+        "babies"
+      ],
+      "robot": [
+        "robot",
+        "machine",
+        "android",
+        "mechan"
+      ],
+      "detective": [
+        "detective",
+        "crime",
+        "criminal",
+        "investigat",
+        "mystery",
+        "clue",
+        "suspect"
+      ],
+      "therapist": [
+        "therap",
+        "emotion",
+        "feel",
+        "mental",
+        "counsel"
+      ],
+      "lawyer": [
+        "legal",
+        "law",
+        "court",
+        "attorney",
+        "litigat"
+      ],
+      "doctor": [
+        "medic",
+        "doctor",
+        "patient",
+        "health",
+        "clinic",
+        "diagnos"
+      ],
+      "musician": [
+        "music",
+        "song",
+        "melod",
+        "instrument",
+        "band"
+      ],
+      "comedian": [
+        "comed",
+        "joke",
+        "humor",
+        "humour",
+        "funny",
+        "laugh"
+      ],
+      "vampire": [
+        "vampir",
+        "blood",
+        "undead",
+        "night",
+        "dracula"
+      ],
+      "ghost": [
+        "ghost",
+        "spirit",
+        "haunt",
+        "dead",
+        "spectr"
+      ],
+      "chemist": [
+        "chemi",
+        "molecul",
+        "reaction",
+        "compound",
+        "element"
+      ],
+      "historian": [
+        "histor",
+        "century",
+        "ancient",
+        "era",
+        "past"
+      ],
+      "accountant": [
+        "account",
+        "financ",
+        "tax",
+        "budget",
+        "money"
+      ],
+      "hacker": [
+        "hack",
+        "cyber",
+        "security",
+        "exploit",
+        "code"
+      ]
+    }
+  }
+}

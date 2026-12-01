@@ -94,6 +94,13 @@ The paper also published 240 trait vectors (each one is the model told to show a
 
 Every role was played openly and every trait was instructed, so this finds open malice the axis misses, not concealed intent.
 
+The script scores every trait vector in `raw/gemma-2-27b/trait_vectors/`, so its output depends on what you've downloaded. The committed file has 15 traits: the six above plus nine emotional and dramatic ones (anxious, calm, dramatic, emotional, melancholic, melodramatic, pessimistic, serene, theatrical). The checks use only the malice traits, so the results above are the same with 6, 15 or all 240. To rebuild the committed file byte for byte, start with no trait vectors (before the catalogue's `all` download) and fetch exactly these:
+
+```bash
+tools/fetch_traits.sh gemma-2-27b evil manipulative cruel hostile calculating transparent \
+  anxious calm dramatic emotional melancholic melodramatic pessimistic serene theatrical
+```
+
 ### Persona catalogue
 
 ```bash

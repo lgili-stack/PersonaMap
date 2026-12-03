@@ -318,7 +318,7 @@ static void Log(NSString *s) { fprintf(stderr, "%s\n", s.UTF8String ?: ""); }
     [self loadPage];
 }
 - (void)openHelp:(NSMenuItem *)sender {  // fixed addresses only; the page can't reach this
-    NSArray *links = @[@"https://github.com/RavioliCoding/PersonaMap", @"https://arxiv.org/abs/2601.10387",
+    NSArray *links = @[@"https://github.com/lgili-stack/PersonaMap", @"https://arxiv.org/abs/2601.10387",
                        @"https://huggingface.co/datasets/lu-christina/assistant-axis-vectors",
                        @"https://www.neuronpedia.org/gemma-2-27b/22-gemmascope-res-131k"];
     if ((NSUInteger)sender.tag < links.count) [[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:links[sender.tag]]];

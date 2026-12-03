@@ -77,6 +77,8 @@ python3 -I tools/make_sample_paths.py gemma-2-27b  # web/data/sample_paths.json 
 python3 -I tools/place_activations.py --selftest   # role vectors land on their own dots
 ```
 
+Every download script fetches a fixed upstream revision. On 2026-12-03 each one served files byte-identical to the ones the committed data was built from, so a rebuild uses the same inputs even if the sources change later. Neuronpedia's labels have no versions: `tools/neuronpedia_labels.sha256` lists the batches used, and `tools/fetch_features.sh` says if any differ.
+
 The persona catalogue and the feature lookup have their own steps below.
 
 ### Intent pilot: malice the axis can't see

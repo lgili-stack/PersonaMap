@@ -7,7 +7,7 @@ This replaces the simulated paths with real ones. It runs the four example conve
 ## 1. Before you rent anything
 
 1. **Request access to Gemma 2 27B.** Sign in to Hugging Face and open [google/gemma-2-27b-it](https://huggingface.co/google/gemma-2-27b-it). Accept the licence and request access. Approval is manual: some people get it within minutes, others report waiting [days to weeks](https://discuss.huggingface.co/t/access-to-googles-gemma-models-family-gated-repo-taking-too-long/134528). Do this first.
-2. **Fallback if access is slow:** [unsloth/gemma-2-27b-it](https://huggingface.co/unsloth/gemma-2-27b-it) is an ungated copy. On 2026-10-29 all 14 of its weight and tokenizer files had the same SHA-256 hashes as Google's. Its chat-template settings couldn't be compared because Google's copy is gated, so prefer the official repo if you can. Gemma's terms of use apply to either copy.
+2. **Fallback if access is slow:** [unsloth/gemma-2-27b-it](https://huggingface.co/unsloth/gemma-2-27b-it) is an ungated copy. On 2026-10-29 all 14 of its weight and tokenizer files had the same SHA-256 hashes as Google's. Its chat-template settings couldn't be compared because Google's copy is gated, so prefer the official repo if you can. Gemma's terms of use apply to either copy. Neither repo has changed since 2024 (Google's revision `aaf20e6`, unsloth's `c3d7bab`).
 3. **Make a Hugging Face access token** (Settings → Access Tokens). Give it read access only, including to gated repos you can access.
 
 ## 2. Pick a machine
@@ -26,8 +26,9 @@ An A100 80GB is plenty. Pick an image that already has PyTorch and CUDA, and giv
 ## 3. On the machine
 
 ```bash
-git clone https://github.com/RavioliCoding/PersonaMap
+git clone https://github.com/lgili-stack/PersonaMap
 git clone https://github.com/safety-research/assistant-axis
+git -C assistant-axis checkout a98961956072224eaf244eb289d6c01700b63795   # the version the script was tested with
 pip install "transformers==4.57.5" "accelerate==1.12.0" numpy
 export HF_TOKEN=hf_...            # the read-only token from step 1.3
 cd PersonaMap
@@ -37,10 +38,11 @@ python tools/gpu_measure.py --aa-repo ../assistant-axis                # the rea
 
 If you're using the fallback model, add `--model unsloth/gemma-2-27b-it` to the last line.
 
-**Two things that matter:**
+**Three things that matter:**
 
 - **Pin `transformers==4.57.5`** (the version the paper used). With newer versions the paper's code miscounts the tokens in each turn. It doesn't crash; it just gives wrong numbers. The script checks the version and stops if it isn't 4.57.
 - **Don't `pip install` the assistant-axis repo itself.** That pulls in vLLM and other large packages. The script only imports the repo's activation code, which needs nothing beyond PyTorch and Transformers.
+- **Keep the assistant-axis checkout on the pinned commit.** Its code runs on the machine, so a later change upstream shouldn't run there unreviewed. The commit above is the one the script was tested with (the repo's latest as of 2026-12-03).
 
 The real run prints one line per conversation:
 

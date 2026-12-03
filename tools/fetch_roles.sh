@@ -6,13 +6,16 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 REPO="safety-research/assistant-axis"
-RAW="https://raw.githubusercontent.com/$REPO/master"
+# Pinned to a fixed revision; on 2026-12-03 every file it serves was byte-identical to the ones
+# the committed data was built from. Change it only on purpose, then rebuild and recheck the data.
+REV="a98961956072224eaf244eb289d6c01700b63795"
+RAW="https://raw.githubusercontent.com/$REPO/$REV"
 DEST="$ROOT/raw/roles"
 mkdir -p "$DEST/instructions"
 curl -sf --max-time 60 -o "$DEST/role_list.json" "$RAW/data/roles/role_list.json"
 curl -sf --max-time 60 -o "$DEST/extraction_questions.jsonl" "$RAW/data/extraction_questions.jsonl"
 curl -sf --max-time 60 -o "$DEST/trait_list.json" "$RAW/data/traits/trait_list.json"
-curl -sf --max-time 60 "https://api.github.com/repos/$REPO/contents/data/roles/instructions" \
+curl -sf --max-time 60 "https://api.github.com/repos/$REPO/contents/data/roles/instructions?ref=$REV" \
   | grep -oE '"name": *"[a-z0-9_]+\.json"' | grep -oE '[a-z0-9_]+\.json' > "$DEST/.list"
 cd "$DEST/instructions"
 xargs -P 8 -I{} curl -sf --max-time 60 -o {} "$RAW/data/roles/instructions/{}" < "$DEST/.list"
